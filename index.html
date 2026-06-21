@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>탐험가 민수의 철새 관찰 일지</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #eef8f3;
+      --surface: #ffffff;
+      --surface-soft: #f7fcff;
+      --fg: #17372e;
+      --muted: #5c716b;
+      --border: #cde5de;
+      --accent: #2f8f5f;
+      --accent-dark: #1e6f4a;
+      --sky: #8fd0e8;
+      --sky-soft: #dff4fb;
+      --leaf-soft: #dff3e5;
+      --sun: #f4c95d;
+      --rose: #ef8c78;
+      --blue-bird: #2f79b7;
+      --green-bird: #3c9a7b;
+      --gray-bird: #7b8794;
+      --shadow: rgba(23, 55, 46, 0.12);
+      --focus: rgba(47, 143, 95, 0.28);
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-display: "Iowan Old Style", "Apple SD Gothic Neo", "Noto Serif KR", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --radius: 8px;
+      --page-pad: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 320px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .app-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .header-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 16px var(--page-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--leaf-soft);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .brand-mark svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: border-color 160ms ease, background 160ms ease, transform 120ms ease;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--leaf-soft);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn:focus-visible,
+    .bird-card:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 18px var(--page-pad) 26px;
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .mission-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--sky-soft);
+      min-width: 0;
+    }
+
+    .mission-strip h2 {
+      font-size: 20px;
+    }
+
+    .mission-strip p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .summary-chip {
+      min-width: 132px;
+      border-radius: var(--radius);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      background: var(--surface);
+      padding: 9px 12px;
+      text-align: right;
+    }
+
+    .summary-chip strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      line-height: 1;
+      color: var(--accent-dark);
+    }
+
+    .summary-chip span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+      gap: 16px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .section-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 16px;
+      box-shadow: 0 10px 28px var(--shadow);
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 8px;
+      white-space: nowrap;
+    }
+
+    .bird-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .bird-card {
+      min-height: 304px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: var(--fg);
+      padding: 12px;
+      text-align: left;
+      display: grid;
+      grid-template-rows: 138px auto 1fr auto;
+      gap: 9px;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bird-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--leaf-soft);
+    }
+
+    .bird-card.is-selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--leaf-soft) 70%, var(--surface));
+    }
+
+    .bird-art {
+      display: grid;
+      place-items: center;
+      min-height: 136px;
+    }
+
+    .bird-art img {
+      width: 100%;
+      height: 136px;
+      max-width: 190px;
+      object-fit: contain;
+      object-position: center;
+      filter: drop-shadow(0 8px 10px var(--shadow));
+    }
+
+    .bird-card h3 {
+      font-size: 22px;
+    }
+
+    .bird-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .bird-desc {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .count-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .count-row span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .count-row strong {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--accent-dark);
+    }
+
+    .card-plus {
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--surface);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 8px;
+    }
+
+    .insight-panel {
+      margin-top: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--leaf-soft);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .insight-panel strong {
+      font-size: 15px;
+    }
+
+    .insight-panel p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .selected-count {
+      text-align: right;
+    }
+
+    .selected-count span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .selected-count strong {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      line-height: 1;
+      color: var(--accent-dark);
+    }
+
+    .chart-panel {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .chart-wrap {
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .chart-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: end;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 0 28px;
+    }
+
+    .bars {
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(74px, 1fr));
+      align-items: end;
+      gap: 12px;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 8px 0 14px;
+      background:
+        linear-gradient(to top, var(--border) 1px, transparent 1px),
+        var(--surface-soft);
+      background-size: 100% 25%;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .bar-slot {
+      min-height: 292px;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: end;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .bar {
+      width: min(64px, 82%);
+      min-height: 8px;
+      height: var(--bar-height, 8px);
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--accent);
+      position: relative;
+      transition: height 260ms ease, background 160ms ease;
+      box-shadow: inset 0 8px 0 color-mix(in srgb, var(--surface) 20%, transparent);
+    }
+
+    .bar[data-bird="duck"] {
+      background: var(--sky);
+    }
+
+    .bar[data-bird="crane"] {
+      background: var(--gray-bird);
+    }
+
+    .bar-value {
+      position: absolute;
+      left: 50%;
+      top: -27px;
+      transform: translateX(-50%);
+      min-width: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      padding: 2px 5px;
+    }
+
+    .bar-label {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .chart-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: var(--sky-soft);
+      color: var(--fg);
+      font-size: 14px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: 16px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      min-width: 0;
+    }
+
+    table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    caption {
+      text-align: left;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-soft);
+    }
+
+    td.count-cell,
+    th.count-cell {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      overflow: hidden;
+      min-width: 90px;
+    }
+
+    .mini-bar-fill {
+      width: var(--fill-width, 0%);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 240ms ease;
+    }
+
+    .journal {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    textarea,
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      color: var(--fg);
+      padding: 10px 11px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .sentence-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .submission-panel {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .submission-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .submission-title h3 {
+      font-size: 18px;
+    }
+
+    .submission-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .submission-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .submission-output {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .submission-output textarea {
+      min-height: 154px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface);
+    }
+
+    .qr-box {
+      min-height: 154px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      padding: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .qr-box canvas {
+      width: 132px;
+      height: 132px;
+      image-rendering: pixelated;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      max-width: min(360px, calc(100vw - 36px));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--fg);
+      color: var(--surface);
+      padding: 11px 13px;
+      box-shadow: 0 16px 30px var(--shadow);
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .header-inner,
+      .main-grid,
+      .bottom-grid,
+      .mission-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .header-inner {
+        align-items: start;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .main-grid {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --page-pad: 14px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .header-actions .btn {
+        width: 100%;
+        min-height: 42px;
+        padding-inline: 8px;
+        font-size: 13px;
+      }
+
+      .brand {
+        grid-template-columns: 38px minmax(0, 1fr);
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand h1 {
+        white-space: normal;
+        font-size: 21px;
+      }
+
+      .mission-strip,
+      .section-block {
+        padding: 13px;
+      }
+
+      .bird-list {
+        grid-template-columns: 1fr;
+      }
+
+      .bird-card {
+        min-height: auto;
+        grid-template-columns: 112px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        align-items: center;
+      }
+
+      .bird-art {
+        grid-row: 1 / span 3;
+        min-height: 112px;
+      }
+
+      .bird-art img {
+        height: 112px;
+        max-width: 112px;
+      }
+
+      .bird-desc {
+        min-width: 0;
+      }
+
+      .count-row {
+        grid-column: 2;
+      }
+
+      .chart-wrap {
+        grid-template-columns: 34px minmax(0, 1fr);
+      }
+
+      .bars {
+        grid-template-columns: repeat(3, minmax(58px, 1fr));
+        gap: 8px;
+        padding-left: 9px;
+      }
+
+      .bar {
+        width: min(46px, 82%);
+      }
+
+      table {
+        min-width: 100%;
+        font-size: 12px;
+      }
+
+      th,
+      td {
+        padding: 9px 5px;
+      }
+
+      caption {
+        font-size: 12px;
+      }
+
+      .mini-bar-track {
+        min-width: 50px;
+      }
+
+      .submission-output {
+        grid-template-columns: 1fr;
+      }
+
+      .qr-box {
+        min-height: 170px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header" data-od-id="topnav">
+    <div class="header-inner">
+      <div class="brand" aria-label="앱 제목">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M11 39c11-2 17-11 21-26 4 13 11 21 21 25-12 2-19 7-22 15-4-8-10-12-20-14Z" fill="currentColor" opacity="0.18"/>
+            <path d="M18 37c8-2 13-9 16-21 3 10 9 17 18 21-10 2-15 6-18 13-3-7-8-11-16-13Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M37 31h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>탐험가 민수의 철새 관찰 일지</h1>
+          <p>과학 자료 수집과 수학 그래프 해석</p>
+        </div>
+      </div>
+      <div class="header-actions" aria-label="기록 도구">
+        <button class="btn" id="seedBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg>
+          예시 기록
+        </button>
+        <button class="btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg>
+          표 복사
+        </button>
+        <button class="btn" id="resetBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="mission-strip" data-od-id="mission">
+      <div>
+        <h2>오늘 민수의 연구 질문</h2>
+        <p id="researchQuestion">가장 많이 관찰된 철새는 무엇인지, 그래프와 표에서 근거를 찾아보세요.</p>
+      </div>
+      <div class="summary-chip" aria-live="polite">
+        <strong id="totalCount">0</strong>
+        <span>전체 관찰 횟수</span>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="section-block" data-od-id="bird-cards">
+        <div class="section-head">
+          <div>
+            <h2>철새 도감 카드</h2>
+            <p>민수가 만난 새를 관찰 기록에 더합니다.</p>
+          </div>
+          <span class="status-pill" id="lastObserved">아직 관찰 전</span>
+        </div>
+
+        <div class="bird-list" aria-label="철새 관찰 카드">
+          <button class="bird-card" type="button" data-bird="swallow" aria-label="제비 관찰 1회 추가">
+            <span class="bird-art" aria-hidden="true">
+              <img src="assets/bird-swallow.png" alt="" loading="eager" />
+            </span>
+            <span>
+              <h3>제비</h3>
+              <span class="bird-meta">
+                <span class="tag">여름철새</span>
+                <span class="tag">swallow</span>
+              </span>
+            </span>
+            <span class="bird-desc">긴 날개와 갈라진 꼬리로 빠르게 날며, 처마 밑에 둥지를 틉니다.</span>
+            <span class="count-row">
+              <span>관찰 횟수</span>
+              <strong data-count="swallow">0</strong>
+              <span class="card-plus">+1</span>
+            </span>
+          </button>
+
+          <button class="bird-card" type="button" data-bird="duck" aria-label="청둥오리 관찰 1회 추가">
+            <span class="bird-art" aria-hidden="true">
+              <img src="assets/bird-duck.png" alt="" loading="eager" />
+            </span>
+            <span>
+              <h3>청둥오리</h3>
+              <span class="bird-meta">
+                <span class="tag">겨울철새</span>
+                <span class="tag">duck</span>
+              </span>
+            </span>
+            <span class="bird-desc">물갈퀴가 있어 물 위를 잘 헤엄치고, 하천과 호수에서 자주 보입니다.</span>
+            <span class="count-row">
+              <span>관찰 횟수</span>
+              <strong data-count="duck">0</strong>
+              <span class="card-plus">+1</span>
+            </span>
+          </button>
+
+          <button class="bird-card" type="button" data-bird="crane" aria-label="두루미 관찰 1회 추가">
+            <span class="bird-art" aria-hidden="true">
+              <img src="assets/bird-crane.png" alt="" loading="eager" />
+            </span>
+            <span>
+              <h3>두루미</h3>
+              <span class="bird-meta">
+                <span class="tag">겨울철새</span>
+                <span class="tag">crane</span>
+              </span>
+            </span>
+            <span class="bird-desc">긴 다리와 목으로 습지에서 먹이를 찾고, 겨울에 우리나라를 찾습니다.</span>
+            <span class="count-row">
+              <span>관찰 횟수</span>
+              <strong data-count="crane">0</strong>
+              <span class="card-plus">+1</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="insight-panel" aria-live="polite">
+          <div>
+            <strong id="selectedTitle">관찰할 새를 고르는 중입니다.</strong>
+            <p id="selectedFact">새 카드의 특징을 비교하며 환경과 생활 방식을 연결해 보세요.</p>
+          </div>
+          <div class="selected-count">
+            <span>선택 새</span>
+            <strong id="selectedCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block chart-panel" data-od-id="chart">
+        <div class="section-head">
+          <div>
+            <h2>관찰 횟수 그래프</h2>
+            <p>막대 높이가 관찰 자료의 양을 나타냅니다.</p>
+          </div>
+          <span class="status-pill" id="winnerLabel">동률</span>
+        </div>
+
+        <div class="chart-wrap" role="img" aria-label="제비, 청둥오리, 두루미 관찰 횟수 막대그래프">
+          <div class="chart-axis" aria-hidden="true">
+            <span id="axisMax">5</span>
+            <span id="axisMid">3</span>
+            <span>0</span>
+          </div>
+          <div class="bars">
+            <div class="bar-slot">
+              <div class="bar" data-bird="swallow" style="--bar-height: 8px;">
+                <span class="bar-value" data-bar-value="swallow">0</span>
+              </div>
+              <span class="bar-label">제비</span>
+            </div>
+            <div class="bar-slot">
+              <div class="bar" data-bird="duck" style="--bar-height: 8px;">
+                <span class="bar-value" data-bar-value="duck">0</span>
+              </div>
+              <span class="bar-label">청둥오리</span>
+            </div>
+            <div class="bar-slot">
+              <div class="bar" data-bird="crane" style="--bar-height: 8px;">
+                <span class="bar-value" data-bar-value="crane">0</span>
+              </div>
+              <span class="bar-label">두루미</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="chart-note" id="chartNote">첫 관찰 기록을 기다리고 있습니다.</p>
+      </section>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="section-block" data-od-id="table">
+        <div class="section-head">
+          <div>
+            <h2>관찰 기록표</h2>
+            <p>수집한 자료를 표로 정리합니다.</p>
+          </div>
+          <span class="status-pill" id="savedState">자동 저장</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>철새별 관찰 횟수와 비율</caption>
+            <thead>
+              <tr>
+                <th scope="col">새 이름</th>
+                <th scope="col">분류</th>
+                <th scope="col">영어</th>
+                <th scope="col" class="count-cell">횟수</th>
+                <th scope="col">비율</th>
+              </tr>
+            </thead>
+            <tbody id="recordRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block journal" data-od-id="journal">
+        <div class="section-head">
+          <div>
+            <h2>민수의 관찰 문장</h2>
+            <p>과학 관찰 문장을 남깁니다.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="koreanNote">한국어 관찰 문장</label>
+          <textarea id="koreanNote" placeholder="예: 청둥오리는 물갈퀴로 물 위를 헤엄쳤다."></textarea>
+        </div>
+        <div class="sentence-tools">
+          <button class="btn primary" id="saveNoteBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+            문장 저장
+          </button>
+          <button class="btn" id="makeSentenceBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            선택 새 문장
+          </button>
+          <button class="btn" id="clearNotesBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12M9 7V5h6v2M10 11v6M14 11v6M8 7l1 13h6l1-13"/></svg>
+            문장 지우기
+          </button>
+        </div>
+        <div class="submission-panel">
+          <div class="submission-title">
+            <h3>교사 제출 도구</h3>
+            <span id="submissionState">제출 준비</span>
+          </div>
+          <div class="field">
+            <label for="studentName">이름 또는 모둠</label>
+            <input id="studentName" type="text" placeholder="예: 3학년 2반 민수 / 4모둠" />
+          </div>
+          <div class="submission-actions">
+            <button class="btn primary" id="copyJournalBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 0 1 1-1h9"/></svg>
+              일지 복사
+            </button>
+            <button class="btn" id="downloadJournalBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+              파일 저장
+            </button>
+            <button class="btn" id="makeSubmitTextBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 20h2"/></svg>
+              QR/제출 텍스트
+            </button>
+          </div>
+          <div class="submission-output">
+            <div class="field">
+              <label for="submissionText">제출용 텍스트</label>
+              <textarea id="submissionText" readonly></textarea>
+            </div>
+            <div class="qr-box" id="qrBox">
+              <canvas id="qrCanvas" width="132" height="132" aria-label="제출용 QR 코드"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="liveStatus" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "bird-finder-state-v1";
+
+    const birds = [
+      {
+        id: "swallow",
+        name: "제비",
+        type: "여름철새",
+        english: "swallow",
+        place: "처마 밑",
+        fact: "긴 날개와 갈라진 꼬리로 빠르게 날며, 작은 곤충을 잡아먹습니다.",
+        koreanSentence: "제비는 갈라진 꼬리와 긴 날개로 빠르게 날았다."
+      },
+      {
+        id: "duck",
+        name: "청둥오리",
+        type: "겨울철새",
+        english: "duck",
+        place: "하천",
+        fact: "물갈퀴가 있어 하천과 호수에서 헤엄치며 먹이를 찾습니다.",
+        koreanSentence: "청둥오리는 물갈퀴로 하천을 헤엄쳤다."
+      },
+      {
+        id: "crane",
+        name: "두루미",
+        type: "겨울철새",
+        english: "crane",
+        place: "습지",
+        fact: "긴 다리와 목으로 습지에서 천천히 걸으며 먹이를 찾습니다.",
+        koreanSentence: "두루미는 긴 다리로 습지를 걸었다."
+      }
+    ];
+
+    const defaultCounts = Object.fromEntries(birds.map((bird) => [bird.id, 0]));
+    const state = loadState();
+    let toastTimer = 0;
+
+    const totalCountEl = document.querySelector("#totalCount");
+    const lastObservedEl = document.querySelector("#lastObserved");
+    const selectedTitleEl = document.querySelector("#selectedTitle");
+    const selectedFactEl = document.querySelector("#selectedFact");
+    const selectedCountEl = document.querySelector("#selectedCount");
+    const winnerLabelEl = document.querySelector("#winnerLabel");
+    const chartNoteEl = document.querySelector("#chartNote");
+    const axisMaxEl = document.querySelector("#axisMax");
+    const axisMidEl = document.querySelector("#axisMid");
+    const recordRowsEl = document.querySelector("#recordRows");
+    const savedStateEl = document.querySelector("#savedState");
+    const toastEl = document.querySelector("#toast");
+    const liveStatusEl = document.querySelector("#liveStatus");
+    const koreanNoteEl = document.querySelector("#koreanNote");
+    const studentNameEl = document.querySelector("#studentName");
+    const submissionTextEl = document.querySelector("#submissionText");
+    const submissionStateEl = document.querySelector("#submissionState");
+    const qrCanvasEl = document.querySelector("#qrCanvas");
+
+    document.querySelectorAll(".bird-card").forEach((card) => {
+      card.addEventListener("click", () => addObservation(card.dataset.bird));
+    });
+
+    document.querySelector("#resetBtn").addEventListener("click", resetAll);
+    document.querySelector("#seedBtn").addEventListener("click", seedExample);
+    document.querySelector("#copyBtn").addEventListener("click", copyTable);
+    document.querySelector("#saveNoteBtn").addEventListener("click", saveNote);
+    document.querySelector("#makeSentenceBtn").addEventListener("click", makeSentence);
+    document.querySelector("#clearNotesBtn").addEventListener("click", clearNotes);
+    document.querySelector("#copyJournalBtn").addEventListener("click", copyJournal);
+    document.querySelector("#downloadJournalBtn").addEventListener("click", downloadJournal);
+    document.querySelector("#makeSubmitTextBtn").addEventListener("click", makeSubmitText);
+
+    koreanNoteEl.addEventListener("input", () => updateNotes("koreanNote", koreanNoteEl.value));
+    studentNameEl.addEventListener("input", () => updateNotes("studentName", studentNameEl.value));
+
+    render();
+    drawQrPlaceholder("QR 대기");
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return createInitialState();
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          counts: { ...defaultCounts, ...(parsed.counts || {}) },
+          selectedBird: parsed.selectedBird || "swallow",
+          lastObserved: parsed.lastObserved || "",
+          koreanNote: parsed.koreanNote || "",
+          studentName: parsed.studentName || ""
+        };
+      } catch (error) {
+        return createInitialState();
+      }
+    }
+
+    function createInitialState() {
+      return {
+        counts: { ...defaultCounts },
+        selectedBird: "swallow",
+        lastObserved: "",
+        koreanNote: "",
+        studentName: ""
+      };
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        savedStateEl.textContent = "자동 저장";
+      } catch (error) {
+        savedStateEl.textContent = "저장 제한";
+      }
+    }
+
+    function addObservation(birdId) {
+      const bird = getBird(birdId);
+      state.counts[birdId] += 1;
+      state.selectedBird = birdId;
+      state.lastObserved = birdId;
+      saveState();
+      render();
+      announce(`${bird.name} 관찰 횟수가 ${state.counts[birdId]}회가 되었습니다.`);
+    }
+
+    function resetAll() {
+      const hasData = getTotal() > 0 || koreanNoteEl.value;
+      if (!hasData) {
+        announce("지울 기록이 없습니다.");
+        return;
+      }
+      const ok = window.confirm("관찰 횟수, 문장, 제출 정보를 모두 지울까요?");
+      if (!ok) return;
+      Object.assign(state.counts, defaultCounts);
+      state.selectedBird = "swallow";
+      state.lastObserved = "";
+      state.koreanNote = "";
+      state.studentName = "";
+      saveState();
+      render();
+      drawQrPlaceholder("QR 대기");
+      announce("관찰 기록을 모두 지웠습니다.");
+    }
+
+    function seedExample() {
+      state.counts = {
+        swallow: 3,
+        duck: 5,
+        crane: 2
+      };
+      state.selectedBird = "duck";
+      state.lastObserved = "duck";
+      state.koreanNote = "청둥오리는 하천에서 물갈퀴로 헤엄쳤다.";
+      state.studentName = "민수";
+      saveState();
+      render();
+      announce("예시 관찰 기록을 넣었습니다.");
+    }
+
+    async function copyTable() {
+      const lines = [
+        ["새 이름", "분류", "영어", "관찰 횟수", "비율"].join("\t"),
+        ...birds.map((bird) => {
+          const count = state.counts[bird.id];
+          return [bird.name, bird.type, bird.english, count, `${getPercent(count)}%`].join("\t");
+        })
+      ];
+      const text = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        announce("관찰 기록표를 복사했습니다.");
+      } catch (error) {
+        fallbackCopy(text, "관찰 기록표를 복사했습니다.");
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      helper.remove();
+      announce(message);
+    }
+
+    function makeSentence() {
+      const bird = getBird(state.selectedBird);
+      state.koreanNote = bird.koreanSentence;
+      saveState();
+      renderNotes();
+      announce(`${bird.name} 문장을 채웠습니다.`);
+    }
+
+    function saveNote() {
+      state.koreanNote = koreanNoteEl.value.trim();
+      saveState();
+      renderNotes();
+      announce("관찰 문장을 저장했습니다.");
+    }
+
+    function clearNotes() {
+      if (!state.koreanNote) {
+        announce("지울 문장이 없습니다.");
+        return;
+      }
+      state.koreanNote = "";
+      saveState();
+      renderNotes();
+      announce("관찰 문장을 지웠습니다.");
+    }
+
+    function updateNotes(key, value) {
+      state[key] = value;
+      saveState();
+      renderSubmissionText();
+    }
+
+    async function copyJournal() {
+      const text = refreshSubmissionOutput(false);
+      try {
+        await navigator.clipboard.writeText(text);
+        announce("제출용 일지를 복사했습니다.");
+      } catch (error) {
+        fallbackCopy(text, "제출용 일지를 복사했습니다.");
+      }
+    }
+
+    function downloadJournal() {
+      const text = refreshSubmissionOutput(false);
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${getSafeFileName(state.studentName || "철새관찰일지")}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      announce("제출용 일지 파일을 저장했습니다.");
+    }
+
+    function makeSubmitText() {
+      refreshSubmissionOutput(true);
+    }
+
+    function refreshSubmissionOutput(shouldDrawQr) {
+      state.koreanNote = koreanNoteEl.value.trim();
+      state.studentName = studentNameEl.value.trim();
+      saveState();
+      const text = buildSubmissionText();
+      submissionTextEl.value = text;
+      submissionStateEl.textContent = shouldDrawQr ? "QR 생성" : "텍스트 준비";
+      if (shouldDrawQr) {
+        try {
+          drawQrCode(text, qrCanvasEl);
+          announce("제출용 텍스트와 QR을 만들었습니다.");
+        } catch (error) {
+          drawQrPlaceholder("텍스트가 길어요");
+          submissionStateEl.textContent = "텍스트만 준비";
+          announce("제출용 텍스트가 길어 QR은 만들 수 없습니다. 일지 복사나 파일 저장을 사용하세요.");
+        }
+      }
+      return text;
+    }
+
+    function renderSubmissionText() {
+      submissionTextEl.value = buildSubmissionText();
+    }
+
+    function buildSubmissionText() {
+      const total = getTotal();
+      const leaders = total === 0 ? "아직 없음" : getLeaders().map((bird) => bird.name).join(", ");
+      const rows = birds.map((bird) => {
+        const count = state.counts[bird.id];
+        return `- ${bird.name}(${bird.english}, ${bird.type}): ${count}회 / ${getPercent(count)}%`;
+      });
+      return [
+        "탐험가 민수의 철새 관찰 일지",
+        `이름/모둠: ${state.studentName || "미입력"}`,
+        `작성 시각: ${formatDateTime(new Date())}`,
+        `전체 관찰 횟수: ${total}회`,
+        `가장 많이 관찰한 새: ${leaders}`,
+        "",
+        "관찰 자료",
+        ...rows,
+        "",
+        `관찰 문장: ${state.koreanNote || "미작성"}`
+      ].join("\n");
+    }
+
+    function getSafeFileName(value) {
+      return value
+        .trim()
+        .replace(/[^\w가-힣-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "철새관찰일지";
+    }
+
+    function formatDateTime(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    const QR_TOTAL_CODEWORDS = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346, 404, 466, 532, 581, 655, 733, 815, 901, 991, 1085];
+    const QR_ECC_PER_BLOCK = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28];
+    const QR_BLOCKS = [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8];
+    const QR_ALIGNMENTS = [
+      [],
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90]
+    ];
+
+    const QR_EXP = new Array(512);
+    const QR_LOG = new Array(256);
+    initQrField();
+
+    function drawQrPlaceholder(label) {
+      const ctx = qrCanvasEl.getContext("2d");
+      qrCanvasEl.width = 132;
+      qrCanvasEl.height = 132;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 132, 132);
+      ctx.strokeStyle = "#cde5de";
+      ctx.strokeRect(0.5, 0.5, 131, 131);
+      ctx.fillStyle = "#5c716b";
+      ctx.font = "700 13px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, 66, 66);
+    }
+
+    function drawQrCode(text, canvas) {
+      const modules = createQrModules(text);
+      const border = 4;
+      const scale = 4;
+      const qrSize = modules.length;
+      const size = (qrSize + border * 2) * scale;
+      const ctx = canvas.getContext("2d");
+      canvas.width = size;
+      canvas.height = size;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#17372e";
+      modules.forEach((row, y) => {
+        row.forEach((isDark, x) => {
+          if (isDark) {
+            ctx.fillRect((x + border) * scale, (y + border) * scale, scale, scale);
+          }
+        });
+      });
+    }
+
+    function createQrModules(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      const version = chooseQrVersion(bytes.length);
+      const dataCodewords = makeQrDataCodewords(bytes, version);
+      const codewords = addQrEccAndInterleave(dataCodewords, version);
+      let bestModules = null;
+      let bestPenalty = Infinity;
+      for (let mask = 0; mask < 8; mask += 1) {
+        const qr = makeQrBase(version);
+        placeQrData(qr, codewords);
+        applyQrMask(qr, mask);
+        drawQrFormatBits(qr, mask);
+        const penalty = getQrPenalty(qr.modules);
+        if (penalty < bestPenalty) {
+          bestPenalty = penalty;
+          bestModules = qr.modules;
+        }
+      }
+      return bestModules;
+    }
+
+    function chooseQrVersion(byteLength) {
+      for (let version = 1; version <= 20; version += 1) {
+        if (version <= 9 && byteLength > 255) continue;
+        const countBits = version <= 9 ? 8 : 16;
+        const capacityBits = getQrDataCapacity(version) * 8;
+        const neededBits = 4 + countBits + byteLength * 8;
+        if (neededBits <= capacityBits) {
+          return version;
+        }
+      }
+      throw new Error("QR payload too long");
+    }
+
+    function getQrDataCapacity(version) {
+      return QR_TOTAL_CODEWORDS[version] - QR_ECC_PER_BLOCK[version] * QR_BLOCKS[version];
+    }
+
+    function makeQrDataCodewords(bytes, version) {
+      const dataCapacity = getQrDataCapacity(version);
+      const capacityBits = dataCapacity * 8;
+      const bits = [];
+      appendQrBits(bits, 0x4, 4);
+      appendQrBits(bits, bytes.length, version <= 9 ? 8 : 16);
+      bytes.forEach((byte) => appendQrBits(bits, byte, 8));
+      appendQrBits(bits, 0, Math.min(4, capacityBits - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const result = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let value = 0;
+        for (let j = 0; j < 8; j += 1) value = (value << 1) | bits[i + j];
+        result.push(value);
+      }
+      for (let pad = 0xec; result.length < dataCapacity; pad ^= 0xfd) {
+        result.push(pad);
+      }
+      return result;
+    }
+
+    function appendQrBits(bits, value, length) {
+      for (let i = length - 1; i >= 0; i -= 1) {
+        bits.push((value >>> i) & 1);
+      }
+    }
+
+    function addQrEccAndInterleave(data, version) {
+      const totalCodewords = QR_TOTAL_CODEWORDS[version];
+      const ecLen = QR_ECC_PER_BLOCK[version];
+      const numBlocks = QR_BLOCKS[version];
+      const numShortBlocks = numBlocks - (totalCodewords % numBlocks);
+      const shortBlockLen = Math.floor(totalCodewords / numBlocks);
+      const divisor = qrReedSolomonDivisor(ecLen);
+      const blocks = [];
+      let offset = 0;
+      for (let i = 0; i < numBlocks; i += 1) {
+        const dataLen = shortBlockLen - ecLen + (i < numShortBlocks ? 0 : 1);
+        const blockData = data.slice(offset, offset + dataLen);
+        offset += dataLen;
+        blocks.push({
+          data: blockData,
+          ecc: qrReedSolomonRemainder(blockData, divisor)
+        });
+      }
+      const result = [];
+      const maxDataLen = Math.max(...blocks.map((block) => block.data.length));
+      for (let i = 0; i < maxDataLen; i += 1) {
+        blocks.forEach((block) => {
+          if (i < block.data.length) result.push(block.data[i]);
+        });
+      }
+      for (let i = 0; i < ecLen; i += 1) {
+        blocks.forEach((block) => result.push(block.ecc[i]));
+      }
+      return result;
+    }
+
+    function makeQrBase(version) {
+      const size = version * 4 + 17;
+      const modules = Array.from({ length: size }, () => Array(size).fill(false));
+      const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
+      const qr = { version, size, modules, isFunction };
+      drawQrFinder(qr, 0, 0);
+      drawQrFinder(qr, size - 7, 0);
+      drawQrFinder(qr, 0, size - 7);
+      drawQrAlignments(qr);
+      drawQrTiming(qr);
+      setQrFunction(qr, 8, size - 8, true);
+      drawQrFormatBits(qr, 0);
+      if (version >= 7) drawQrVersionBits(qr);
+      return qr;
+    }
+
+    function setQrFunction(qr, x, y, isDark) {
+      if (x < 0 || y < 0 || x >= qr.size || y >= qr.size) return;
+      qr.modules[y][x] = isDark;
+      qr.isFunction[y][x] = true;
+    }
+
+    function drawQrFinder(qr, x, y) {
+      for (let dy = -1; dy <= 7; dy += 1) {
+        for (let dx = -1; dx <= 7; dx += 1) {
+          const xx = x + dx;
+          const yy = y + dy;
+          const dist = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          setQrFunction(qr, xx, yy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+
+    function drawQrAlignments(qr) {
+      const positions = QR_ALIGNMENTS[qr.version];
+      positions.forEach((y) => {
+        positions.forEach((x) => {
+          if (qr.isFunction[y][x]) return;
+          for (let dy = -2; dy <= 2; dy += 1) {
+            for (let dx = -2; dx <= 2; dx += 1) {
+              setQrFunction(qr, x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+            }
+          }
+        });
+      });
+    }
+
+    function drawQrTiming(qr) {
+      for (let i = 8; i < qr.size - 8; i += 1) {
+        const isDark = i % 2 === 0;
+        setQrFunction(qr, 6, i, isDark);
+        setQrFunction(qr, i, 6, isDark);
+      }
+    }
+
+    function drawQrFormatBits(qr, mask) {
+      const data = (1 << 3) | mask;
+      let rem = data;
+      for (let i = 0; i < 10; i += 1) {
+        rem = (rem << 1) ^ (((rem >>> 9) & 1) * 0x537);
+      }
+      const bits = ((data << 10) | rem) ^ 0x5412;
+      const bit = (i) => ((bits >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i += 1) setQrFunction(qr, 8, i, bit(i));
+      setQrFunction(qr, 8, 7, bit(6));
+      setQrFunction(qr, 8, 8, bit(7));
+      setQrFunction(qr, 7, 8, bit(8));
+      for (let i = 9; i < 15; i += 1) setQrFunction(qr, 14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i += 1) setQrFunction(qr, qr.size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i += 1) setQrFunction(qr, 8, qr.size - 15 + i, bit(i));
+      setQrFunction(qr, 8, qr.size - 8, true);
+    }
+
+    function drawQrVersionBits(qr) {
+      let rem = qr.version;
+      for (let i = 0; i < 12; i += 1) {
+        rem = (rem << 1) ^ (((rem >>> 11) & 1) * 0x1f25);
+      }
+      const bits = (qr.version << 12) | rem;
+      for (let i = 0; i < 18; i += 1) {
+        const isDark = ((bits >>> i) & 1) === 1;
+        const a = qr.size - 11 + (i % 3);
+        const b = Math.floor(i / 3);
+        setQrFunction(qr, a, b, isDark);
+        setQrFunction(qr, b, a, isDark);
+      }
+    }
+
+    function placeQrData(qr, codewords) {
+      const bits = [];
+      codewords.forEach((word) => appendQrBits(bits, word, 8));
+      let bitIndex = 0;
+      let upward = true;
+      for (let right = qr.size - 1; right >= 1; right -= 2) {
+        if (right === 6) right -= 1;
+        for (let vert = 0; vert < qr.size; vert += 1) {
+          const y = upward ? qr.size - 1 - vert : vert;
+          for (let dx = 0; dx < 2; dx += 1) {
+            const x = right - dx;
+            if (!qr.isFunction[y][x]) {
+              qr.modules[y][x] = bitIndex < bits.length && bits[bitIndex] === 1;
+              bitIndex += 1;
+            }
+          }
+        }
+        upward = !upward;
+      }
+    }
+
+    function applyQrMask(qr, mask) {
+      for (let y = 0; y < qr.size; y += 1) {
+        for (let x = 0; x < qr.size; x += 1) {
+          if (!qr.isFunction[y][x] && getQrMaskBit(mask, x, y)) {
+            qr.modules[y][x] = !qr.modules[y][x];
+          }
+        }
+      }
+    }
+
+    function getQrMaskBit(mask, x, y) {
+      switch (mask) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+        case 5: return ((x * y) % 2 + (x * y) % 3) === 0;
+        case 6: return (((x * y) % 2 + (x * y) % 3) % 2) === 0;
+        default: return (((x + y) % 2 + (x * y) % 3) % 2) === 0;
+      }
+    }
+
+    function getQrPenalty(modules) {
+      const size = modules.length;
+      let penalty = 0;
+      for (let y = 0; y < size; y += 1) {
+        let runColor = modules[y][0];
+        let runLen = 1;
+        for (let x = 1; x < size; x += 1) {
+          if (modules[y][x] === runColor) {
+            runLen += 1;
+            if (runLen === 5) penalty += 3;
+            else if (runLen > 5) penalty += 1;
+          } else {
+            runColor = modules[y][x];
+            runLen = 1;
+          }
+        }
+      }
+      for (let x = 0; x < size; x += 1) {
+        let runColor = modules[0][x];
+        let runLen = 1;
+        for (let y = 1; y < size; y += 1) {
+          if (modules[y][x] === runColor) {
+            runLen += 1;
+            if (runLen === 5) penalty += 3;
+            else if (runLen > 5) penalty += 1;
+          } else {
+            runColor = modules[y][x];
+            runLen = 1;
+          }
+        }
+      }
+      for (let y = 0; y < size - 1; y += 1) {
+        for (let x = 0; x < size - 1; x += 1) {
+          const color = modules[y][x];
+          if (color === modules[y][x + 1] && color === modules[y + 1][x] && color === modules[y + 1][x + 1]) {
+            penalty += 3;
+          }
+        }
+      }
+      penalty += getQrFinderPenalty(modules);
+      const dark = modules.flat().filter(Boolean).length;
+      penalty += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      return penalty;
+    }
+
+    function getQrFinderPenalty(modules) {
+      const size = modules.length;
+      let penalty = 0;
+      const pattern = [true, false, true, true, true, false, true, false, false, false, false];
+      const reverse = [...pattern].reverse();
+      const addLinePenalty = (line) => {
+        for (let i = 0; i <= line.length - 11; i += 1) {
+          const slice = line.slice(i, i + 11);
+          if (pattern.every((value, j) => value === slice[j]) || reverse.every((value, j) => value === slice[j])) {
+            penalty += 40;
+          }
+        }
+      };
+      modules.forEach(addLinePenalty);
+      for (let x = 0; x < size; x += 1) {
+        addLinePenalty(modules.map((row) => row[x]));
+      }
+      return penalty;
+    }
+
+    function initQrField() {
+      let x = 1;
+      for (let i = 0; i < 255; i += 1) {
+        QR_EXP[i] = x;
+        QR_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < QR_EXP.length; i += 1) {
+        QR_EXP[i] = QR_EXP[i - 255];
+      }
+    }
+
+    function qrMultiply(x, y) {
+      return x === 0 || y === 0 ? 0 : QR_EXP[QR_LOG[x] + QR_LOG[y]];
+    }
+
+    function qrReedSolomonDivisor(degree) {
+      const result = Array(degree).fill(0);
+      result[degree - 1] = 1;
+      let root = 1;
+      for (let i = 0; i < degree; i += 1) {
+        for (let j = 0; j < degree; j += 1) {
+          result[j] = qrMultiply(result[j], root);
+          if (j + 1 < degree) result[j] ^= result[j + 1];
+        }
+        root = qrMultiply(root, 2);
+      }
+      return result;
+    }
+
+    function qrReedSolomonRemainder(data, divisor) {
+      const result = Array(divisor.length).fill(0);
+      data.forEach((byte) => {
+        const factor = byte ^ result.shift();
+        result.push(0);
+        divisor.forEach((coef, i) => {
+          result[i] ^= qrMultiply(coef, factor);
+        });
+      });
+      return result;
+    }
+
+    function render() {
+      const total = getTotal();
+      const maxCount = Math.max(5, ...birds.map((bird) => state.counts[bird.id]));
+      const selectedBird = getBird(state.selectedBird);
+      totalCountEl.textContent = total;
+      axisMaxEl.textContent = maxCount;
+      axisMidEl.textContent = Math.round(maxCount / 2);
+
+      document.querySelectorAll(".bird-card").forEach((card) => {
+        const birdId = card.dataset.bird;
+        card.classList.toggle("is-selected", birdId === state.selectedBird);
+        card.setAttribute("aria-pressed", birdId === state.selectedBird ? "true" : "false");
+      });
+
+      birds.forEach((bird) => {
+        const count = state.counts[bird.id];
+        const height = count === 0 ? 8 : Math.max(18, Math.round((count / maxCount) * 252));
+        document.querySelector(`[data-count="${bird.id}"]`).textContent = count;
+        document.querySelector(`[data-bar-value="${bird.id}"]`).textContent = count;
+        document.querySelector(`.bar[data-bird="${bird.id}"]`).style.setProperty("--bar-height", `${height}px`);
+      });
+
+      const leaders = getLeaders();
+      winnerLabelEl.textContent = total === 0 ? "동률" : leaders.map((bird) => bird.name).join(", ");
+      chartNoteEl.textContent = getChartNote(total, leaders);
+      lastObservedEl.textContent = state.lastObserved ? `최근 관찰: ${getBird(state.lastObserved).name}` : "아직 관찰 전";
+      selectedTitleEl.textContent = `${selectedBird.name} · ${selectedBird.type} · ${selectedBird.english}`;
+      selectedFactEl.textContent = selectedBird.fact;
+      selectedCountEl.textContent = state.counts[selectedBird.id];
+      renderTable();
+      renderNotes();
+      renderSubmissionText();
+    }
+
+    function renderTable() {
+      recordRowsEl.innerHTML = birds.map((bird) => {
+        const count = state.counts[bird.id];
+        const percent = getPercent(count);
+        return `
+          <tr>
+            <td><strong>${bird.name}</strong></td>
+            <td>${bird.type}</td>
+            <td>${bird.english}</td>
+            <td class="count-cell">${count}</td>
+            <td>
+              <div class="mini-bar-track" aria-label="${bird.name} 비율 ${percent}%">
+                <div class="mini-bar-fill" style="--fill-width: ${percent}%;"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderNotes() {
+      koreanNoteEl.value = state.koreanNote;
+      studentNameEl.value = state.studentName;
+    }
+
+    function getTotal() {
+      return birds.reduce((sum, bird) => sum + state.counts[bird.id], 0);
+    }
+
+    function getPercent(count) {
+      const total = getTotal();
+      return total === 0 ? 0 : Math.round((count / total) * 100);
+    }
+
+    function getLeaders() {
+      const max = Math.max(...birds.map((bird) => state.counts[bird.id]));
+      return birds.filter((bird) => state.counts[bird.id] === max);
+    }
+
+    function getChartNote(total, leaders) {
+      if (total === 0) {
+        return "첫 관찰 기록을 기다리고 있습니다.";
+      }
+      if (leaders.length > 1) {
+        return `현재 ${leaders.map((bird) => bird.name).join(", ")}의 관찰 횟수가 같습니다.`;
+      }
+      const leader = leaders[0];
+      return `${leader.name}가 ${state.counts[leader.id]}회로 가장 많이 관찰되었습니다.`;
+    }
+
+    function getBird(birdId) {
+      return birds.find((bird) => bird.id === birdId) || birds[0];
+    }
+
+    function announce(message) {
+      liveStatusEl.textContent = message;
+      toastEl.textContent = message;
+      toastEl.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
